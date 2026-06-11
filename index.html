@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Your Name</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section với hiệu ứng erased */
+        .hero {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .erased-effect {
+            padding: 50px 20px;
+        }
+        
+        .name-display {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .time-display {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            letter-spacing: 2px;
+            opacity: 0.8;
+            font-weight: 700;
+        }
+        
+        .char {
+            display: inline-block;
+            min-width: 25px;
+            font-weight: 700;
+        }
+        
+        .space {
+            width: 20px;
+        }
+        
+        /* Các section khác */
+        .section {
+            padding: 80px 0;
+            background: #fff;
+        }
+        
+        .section-dark {
+            background: #1a1a1a;
+            color: #fff;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .project-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        footer {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section với hiệu ứng erased -->
+    <section class="hero">
+        <div class="erased-effect">
+            <div class="name-display" id="nameDisplay"></div>
+            <div class="time-display" id="timeDisplay"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>Creative developer passionate about building amazing digital experiences.</p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Project 1</h3>
+                    <p>Description of your amazing project.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Project 2</h3>
+                    <p>Another fantastic project description.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Your Name. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hiệu ứng erased studio
+        const targetName = "NGUYEN THI HAI YEN";
+        const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*";
+        const nameDisplay = document.getElementById('nameDisplay');
+        const timeDisplay = document.getElementById('timeDisplay');
+        
+        function animateName() {
+            nameDisplay.innerHTML = '';
+            const nameChars = targetName.split('');
+            
+            nameChars.forEach((char, index) => {
+                if (char === ' ') {
+                    const space = document.createElement('span');
+                    space.className = 'space';
+                    nameDisplay.appendChild(space);
+                    return;
+                }
+                
+                const span = document.createElement('span');
+                span.className = 'char';
+                span.textContent = ' ';
+                nameDisplay.appendChild(span);
+                
+                setTimeout(() => {
+                    let iterations = 0;
+                    const maxIterations = 8 + Math.floor(Math.random() * 8);
+                    const interval = setInterval(() => {
+                        span.textContent = characters[Math.floor(Math.random() * characters.length)];
+                        iterations++;
+                        if (iterations >= maxIterations) {
+                            clearInterval(interval);
+                            span.textContent = char;
+                        }
+                    }, 60);
+                }, index * 120);
+            });
+        }
+        
+        function updateTime() {
+            const now = new Date();
+            const timeStr = 
+                now.getHours().toString().padStart(2,'0') + ':' +
+                now.getMinutes().toString().padStart(2,'0') + ':' +
+                now.getSeconds().toString().padStart(2,'0') + ' ' +
+                now.getDate().toString().padStart(2,'0') + '/' +
+                (now.getMonth()+1).toString().padStart(2,'0') + '/' +
+                now.getFullYear();
+            timeDisplay.textContent = timeStr;
+        }
+        
+        // Initialize
+        animateName();
+        updateTime();
+        setInterval(updateTime, 1000);
+        setInterval(animateName, 10000);
+    </script>
+</body>
+</html>
